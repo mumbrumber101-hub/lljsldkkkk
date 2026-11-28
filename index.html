@@ -38980,7 +38980,20 @@
         // Initialize floating popup
         initFloatingPopupEvents();
         
-        loadData();
+        function openGuideFragment() {
+            const match = /^#(character|event)-([a-zA-Z0-9_-]+)$/.exec(window.location.hash);
+            if (!match) return;
+            const [, type, id] = match;
+            if (type === 'character' && !Object.hasOwn(DATA.characters, id)) return;
+            openGuideSearchResult(type, id);
+        }
+
+        window.addEventListener('hashchange', () => {
+            closeModal();
+            closeFloatingPopup(false);
+            openGuideFragment();
+        });
+        loadData().then(openGuideFragment);
     </script>
 </body>
 </html>
