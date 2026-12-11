@@ -674,6 +674,7 @@
         }
         .modal-section-content { font-size: 1rem; line-height: 1.7; }
         .modal-section-content p { margin-bottom: var(--space-md); }
+        .profile-essay a { color: #43777B; text-decoration: none; }
         .modal-timeline-btn {
             display: inline-block; font-family: var(--font-body); font-size: 0.9rem;
             background: var(--clay); color: white;
@@ -4687,7 +4688,11 @@
       "displayName": "Austro",
       "category": "tertiary",
       "description": "Twelve-year-old Australopithecus boy from the Guna Slopes of Africa. Came to Tulsa as an 'exchange person' after Barnaby Sheen meets him during seismographic exploration work. Hairy with golden hair and an 'Irish mug.' Talented comic strip artist who cuts his comics on thin slabs of slate-rock. Got a mixed reception in the neighborhood.",
-      "fullHeader": "AUSTRO"
+      "fullHeader": "AUSTRO",
+      "relatedEssay": {
+        "title": "Austro and the Meaning of Human Kinship",
+        "url": "https://www.arriveateasterwine.com/post/why-austro-is-an-australopithecine"
+      }
     },
     "bannock_captain": {
       "id": "bannock_captain",
@@ -10208,6 +10213,11 @@
         // MODAL
         // ============================================
         
+        function profileEssayLink(essay) {
+            if (!essay) return '';
+            return `<p class="profile-essay"><a href="${escapeGuideText(essay.url)}" target="_blank" rel="noopener noreferrer">${escapeGuideText(essay.title)}</a></p>`;
+        }
+
         function openCharacterModal(charId, fromHistory=false) {
             const char = DATA.characters[charId];
             if (!char) return;
@@ -10316,7 +10326,7 @@
                 `;
             }
             
-            elements.modalBody.innerHTML = bodyHTML;
+            elements.modalBody.innerHTML = bodyHTML + profileEssayLink(char.relatedEssay);
             elements.modalOverlay.classList.add('active');
             elements.modalOverlay.scrollTop = 0;
             elements.modal.scrollTop = 0;
@@ -10424,7 +10434,7 @@
                 `;
             }
             
-            elements.floatingPopupBody.innerHTML = bodyHTML;
+            elements.floatingPopupBody.innerHTML = bodyHTML + profileEssayLink(char.relatedEssay);
             
             // Position the popup near click, but keep it on screen
             const popup = elements.floatingPopup;
